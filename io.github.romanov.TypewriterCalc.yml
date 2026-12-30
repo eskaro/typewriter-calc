@@ -1,0 +1,25 @@
+app-id: io.github.romanov.TypewriterCalc
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+command: typewriter-calc
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+modules:
+  - name: typewriter-calc
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 typewriter_calc.py /app/bin/typewriter-calc
+      - install -Dm644 io.github.romanov.TypewriterCalc.desktop /app/share/applications/io.github.romanov.TypewriterCalc.desktop
+      - install -Dm644 io.github.romanov.TypewriterCalc.svg /app/share/icons/hicolor/scalable/apps/io.github.romanov.TypewriterCalc.svg
+    sources:
+      - type: file
+        path: typewriter_calc.py
+      - type: file
+        path: io.github.romanov.TypewriterCalc.desktop
+      - type: file
+        path: io.github.romanov.TypewriterCalc.svg

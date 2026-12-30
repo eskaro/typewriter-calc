@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Калькулятор «Пишущая машинка»
+Comment=Калькулятор с клавишами и звуком старой печатной машинки
+Exec=typewriter-calc
+Icon=io.github.romanov.TypewriterCalc
+Categories=Utility;Calculator;
+Terminal=false

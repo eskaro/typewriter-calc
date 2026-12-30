@@ -1,0 +1,36 @@
+name: flatpak
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install flatpak tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder elfutils appstream
+          flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.gnome.Platform//49 org.gnome.Sdk//49
+      - name: Build flatpak repo
+        run: |
+          flatpak-builder --disable-rofiles-fuse --force-clean --repo=repo \
+            build-dir io.github.romanov.TypewriterCalc.yml
+      - name: Create bundle
+        run: |
+          flatpak build-bundle repo "io.github.romanov.TypewriterCalc-${{ github.ref_name }}-${{ matrix.arch }}.flatpak" io.github.romanov.TypewriterCalc master
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: io.github.romanov.TypewriterCalc-*.flatpak
+          generate_release_notes: true

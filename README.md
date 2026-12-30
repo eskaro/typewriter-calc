@@ -6,7 +6,8 @@
 ```bash
 flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user -y flathub org.gnome.Platform//49
-flatpak install --user ./typewriter-calc.flatpak
+# файл из Release переименуйте в typewriter-calc.flatpak (или укажите полное имя)
+flatpak install --user ./io.github.romanov.TypewriterCalc-v0.1.0-x86_64.flatpak
 flatpak run io.github.romanov.TypewriterCalc
 ```
 
